@@ -1,0 +1,3 @@
+'use client';
+import Link from 'next/link';import ProductCard from '@/components/ProductCard';import {products} from '@/lib/products';import {useStore} from '@/components/StoreProvider';
+export default function Wishlist(){const {wishlist}=useStore();const saved=products.filter(p=>wishlist.includes(p.id));return <main className="page-shell"><div className="page-title"><p className="eyebrow">SAVED FOR LATER</p><h1>Your <i>wishlist.</i></h1></div>{saved.length?<div className="product-grid shop-grid">{saved.map(p=><ProductCard key={p.id} product={p}/>)}</div>:<div className="empty-state"><p>Your wishlist is currently empty.</p><Link href="/shop" className="dark-cta">DISCOVER THE COLLECTION</Link></div>}</main>}

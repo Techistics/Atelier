@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';import './globals.css';import Header from '@/components/Header';import Footer from '@/components/Footer';import {StoreProvider} from '@/components/StoreProvider';import CartDrawer from '@/components/CartDrawer';import ExperienceLayer from '@/components/ExperienceLayer';
+export const metadata:Metadata={title:'FORME. — Modern Essentials',description:'Considered menswear for everyday living.'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><StoreProvider><ExperienceLayer/><Header/>{children}<CartDrawer/><Footer/></StoreProvider></body></html>}
